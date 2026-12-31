@@ -2701,7 +2701,7 @@
         </div>
       </div>
 
-      <!-- ══ 수신 데이터 표시 영역 (성락교회 PDF 포맷) ══ -->
+      <!-- ══ 수신 데이터 표시 영역 (표준 PDF 포맷) ══ -->
       <div id="uval-received-area" style="margin-bottom:16px;display:none">
         <!-- JS로 동적 렌더 -->
       </div>
@@ -2713,7 +2713,7 @@
         <div style="font-size:11px;color:var(--text2);line-height:1.8;">
           열관류율 검토 WAP(index.html)에서 부위별 검토 완료 후<br>
           <strong style="color:#6ee7b7">「📤 U값 + 재료 데이터 → RTS 전송」</strong> 버튼을 클릭하세요.<br>
-          전송 후 이 탭에서 자동으로 성락교회 계산서 형식으로 표시됩니다.
+          전송 후 이 탭에서 자동으로 표준 부하계산서 형식으로 표시됩니다.
         </div>
         <button onclick="loadAndRenderUvalData()" style="margin-top:12px;background:linear-gradient(135deg,#059669,#065f46);color:#fff;border:none;border-radius:8px;padding:10px 24px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit;">
           🔄 전송 데이터 확인
@@ -3057,7 +3057,7 @@ function fmt(n){ return Math.round(n).toLocaleString(); }
 
 /* ═══════════════════════════════════════════════════════
    열관류율 수신 데이터 렌더 시스템
-   성락교회 PDF 계산서 (1-2. T.D & Glass/Wall/Roof 시트) 포맷
+   표준 부하계산서 PDF (1-2. T.D & Glass/Wall/Roof 시트) 포맷
 ═══════════════════════════════════════════════════════ */
 
 /* localStorage에서 데이터 읽어 렌더 */
@@ -3087,7 +3087,7 @@ function clearUvalData() {
   document.getElementById('uval-no-data-notice').style.display = '';
 }
 
-/* 성락교회 PDF 포맷으로 수신 데이터 렌더 */
+/* 표준 PDF 포맷으로 수신 데이터 렌더 */
 function renderUvalReceived(list) {
   const area = document.getElementById('uval-received-area');
   const notice = document.getElementById('uval-no-data-notice');
@@ -3108,7 +3108,7 @@ function renderUvalReceived(list) {
   const floors = list.filter(d => d.compType === 'floor');
   const glasses= list.filter(d => d.compType === 'glass');
 
-  /* ── 단일 부위 레이어 테이블 렌더 (성락교회 PDF □ Wall 포맷) ── */
+  /* ── 단일 부위 레이어 테이블 렌더 (표준 PDF □ Wall 포맷) ── */
   function renderLayerTable(data, idx) {
     const fl    = data.fullLayers || [];
     const totalR= data.totalR || 0;
@@ -3165,7 +3165,7 @@ function renderUvalReceived(list) {
           <span style="font-size:10px;color:var(--text2);">기준: ${data.targetU?data.targetU.toFixed(3):'—'}</span>
         </div>
       </div>
-      <!-- 레이어 테이블 (성락교회 PDF 포맷) -->
+      <!-- 레이어 테이블 (표준 PDF 포맷) -->
       <div style="overflow-x:auto">
       <table class="excel-table" style="font-size:10px;">
         <thead>
@@ -3196,7 +3196,7 @@ function renderUvalReceived(list) {
         </tbody>
       </table>
       </div>
-      <!-- CTS 정보 (성락교회 PDF: CTS Type: Wall33 Absorptance: 0.60 K-Value) -->
+      <!-- CTS 정보 (표준 PDF: CTS Type: Wall33 Absorptance: 0.60 K-Value) -->
       ${data.compType!=='glass' ? `
       <div style="padding:6px 12px;background:rgba(0,0,0,.15);font-size:10px;color:var(--text2);font-family:'JetBrains Mono',monospace;display:flex;gap:16px;flex-wrap:wrap;">
         <span>CTS Type: <strong style="color:var(--accent)">${ctsType}</strong></span>
@@ -3230,7 +3230,7 @@ function renderUvalReceived(list) {
     </div>
   </div>
 
-  <!-- 1-2 시트 헤더 (성락교회 PDF 형식) -->
+  <!-- 1-2 시트 헤더 (표준 PDF 형식) -->
   <div style="background:var(--cell-bg2);border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:10px;color:var(--text2);">
     <strong style="color:var(--accent);font-size:11px;">□ 1-2. T.D &amp; Glass / Wall / Roof Data</strong>
     <span style="margin-left:12px;font-family:'JetBrains Mono',monospace;">RTS-MANMIN Ver3.0</span>

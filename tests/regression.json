@@ -1,5 +1,5 @@
 {
- "_note": "runRegression() 케이스 목록. expect 는 regressionSnapshot() 출력(W·CMH 정수). tol ±1%. Ver-5.2.0 기대값 갱신(원인 기록: CHANGELOG 「회귀 편차 원인 기록」). 하림 A안(T-3) 등록 대기",
+ "_note": "runRegression() 케이스 목록. expect 는 regressionSnapshot() 출력(W·CMH 정수). tol ±1%. Ver-5.2.0 기대값 갱신(원인 기록: CHANGELOG 「회귀 편차 원인 기록」). 예제 건물 C A안(T-3) 등록 대기",
  "tol": 0.01,
  "cases": [
   {
@@ -30,8 +30,8 @@
    "note_v510": "{\"rooms\": 2, \"equipment\": 1, \"buildingCoolSens\": 30518, \"buildingCoolLat\": 10424, \"buildingHeat\": 8583, \"peakHour\": 14, \"roomSumCoolSens\": 30518, \"roomSumCoolLat\": 10424, \"roomSumHeat\": 8583, \"equipCoilC\": 65584, \"equipCoilH\": 42050, \"equipSA\": 9110}"
   },
   {
-   "name": "이리신광교회 (MIRAE98 InputData 재구성 · 337실 · 26장비)",
-   "file": "tests/benchmark_singwang.rts",
+   "name": "예제 건물 B (MIRAE98 InputData 재구성 · 337실 · 26장비)",
+   "file": "tests/benchmark_B_337rooms.rts",
    "expect": {
     "app": "Ver-5.3.2",
     "rooms": 337,
@@ -58,8 +58,8 @@
    "note_v510": "{\"rooms\": 337, \"equipment\": 26, \"buildingCoolSens\": 1828008, \"buildingCoolLat\": 871651, \"buildingHeat\": 408188, \"peakHour\": 15, \"roomSumCoolSens\": 1907249, \"roomSumCoolLat\": 871651, \"roomSumHeat\": 408188, \"equipCoilC\": 4444892, \"equipCoilH\": 2104658, \"equipSA\": 534247}"
   },
   {
-   "name": "벤치마크_이리신광교회 (저장소 원본 352실·40장비, schemaVersion 4 마이그레이션)",
-   "file": "벤치마크_이리신광교회.rts",
+   "name": "예제 건물 A (저장소 원본 352실·40장비, schemaVersion 4 마이그레이션)",
+   "file": "tests/benchmark_A_352rooms.rts",
    "expect": {
     "app": "Ver-5.3.2",
     "rooms": 352,
@@ -169,5 +169,5 @@
   }
  ],
  "_note_ahu": "2026-10-21: ahu* 키 = SHEET 7 AHU 선정(엔탈피차) 합계 기대값 신설. 기존 키(equipCoilC 등) 불변. 0값 키는 _regCompare에서 동일값이면 PASS.",
- "_note_ahu_531": "2026-10-21 Ver-5.3.1: 벤치마크_이리신광교회 ahu* 기대값 갱신 — 보강#2(필요외기 > 급기량 시 급기량 상향). AHU-15~18(외기 직접 5,500 ㎥/h, 실 현열 186~694 W)이 5.3.0에서 외기량을 급기량 100 ㎥/h로 잘라 계산하던 오류 정정. 실부하·장비 집계 키 불변."
+ "_note_ahu_531": "2026-10-21 Ver-5.3.1: 예제 건물 A ahu* 기대값 갱신 — 보강#2(필요외기 > 급기량 시 급기량 상향). AHU-15~18(외기 직접 5,500 ㎥/h, 실 현열 186~694 W)이 5.3.0에서 외기량을 급기량 100 ㎥/h로 잘라 계산하던 오류 정정. 실부하·장비 집계 키 불변."
 }
